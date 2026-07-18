@@ -29,7 +29,7 @@ Ambos módulos comparten el mismo bus I2C del Nano.
 | A5 | SCL | SCL del OLED **y** SCL del Si5351 |
 | 5V | VCC | VCC del OLED y VCC del Si5351 |
 | GND | GND | GND del OLED y GND del Si5351 |
-| D4 | OLED_RESET | Pin RESET del display (requerido para SH1106) |
+
 
 > Dirección I2C del display configurada en el código: `0x3C`.
 
