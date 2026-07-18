@@ -15,7 +15,7 @@ Basado en el proyecto original *"10kHz to 120MHz VFO/RF Generator with Si5351 an
 
 ## Librerías necesarias
 
-Copiar las carpetas que estan dentro de libraries, dentro de la carpeta libraries de su arduino
+Copiar las carpetas de las librerias dentro de la carpeta libraries de su arduino
 
 ## Conexiones (pinout)
 
