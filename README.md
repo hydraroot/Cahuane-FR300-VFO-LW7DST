@@ -15,7 +15,11 @@ Basado en el proyecto original *"10kHz to 120MHz VFO/RF Generator with Si5351 an
 
 ## Librerías necesarias
 
-Copiar las carpetas de las librerias dentro de la carpeta libraries de su arduino
+Copiar las carpetas de las librerias, dentro de la carpeta libraries de su arduino
+
+## Carpeta build
+Si no se quiere modificar el codigo y solo necesita programar el arduino nano, en la carpeta build esta el
+archivo cahuane_final_copy.ino.with_bootloader.bin listo para subir al arduino nano
 
 ## Conexiones (pinout)
 
@@ -74,7 +78,7 @@ Todos configurados como `INPUT_PULLUP` → Selector conecta el pin a **GND** al 
 
 | Arduino Nano | Función | Origen de la señal |
 |---|---|---|
-| A7 (`adc`) | S-metro en **recepción (RX)** | Se toma de la etapa de FI (frecuencia intermedia) del receptor |
+| A7 (`adc`) | S-meter en **recepción (RX)** | Se toma de la etapa de FI (frecuencia intermedia) del receptor |
 | A6 (`adc2`) | Medidor de **transmisión (TX)** | Se toma de la señal del micrófono |
 
 El código lee primero `A6` (TX/micrófono); si el valor es menor a 90 (es decir, no hay señal de micrófono presente, o sea que el equipo está en RX), usa la lectura de `A7` (S-metro de FI) en su lugar. De esta forma, la misma barra gráfica del display funciona como **S-metro en recepción** y como **medidor de modulación en transmisión**, según el estado del equipo (RX/TX), sin necesidad de un pin adicional que indique el modo.
@@ -101,12 +105,12 @@ El código lee primero `A6` (TX/micrófono); si el valor es menor a 90 (es decir
                      ┌─────────────┐
         Encoder A ── │ D2       D13│
         Encoder B ── │ D3       3V3│
-     OLED_RESET   ── │ D4       REF│
-                     │           A7│── S-Metro RX (desde FI)
-                     │           A6│── Medidor TX (desde micrófono)
+                     │          REF│
+                     │           A7│── S-Meter RX (desde FI)
+                     │           A6│── Meter TX (desde micrófono)
                      │           A5│── I2C SCL (OLED + Si5351)
                      │           A4│── I2C SDA (OLED + Si5351)
-     Paso (step)  ── │ A0        A3│── Banda 20m
+Boton paso (step) ── │ A0        A3│── Banda 20m
      Banda 80m    ── │ A1        A2│── Banda 40m
                      └─────────────┘
 ```
@@ -118,3 +122,11 @@ El código lee primero `A6` (TX/micrófono); si el valor es menor a 90 (es decir
 - **Frecuencia inicial (`FREQ_INIT`):** `0` Hz al arrancar.
 - **Rango general de sintonía libre (sin banda seleccionada):** 1 MHz a 15.05 MHz aproximadamente.
 - El display muestra la etiqueta de banda (80M/40M/20M) únicamente dentro del segmento de radioaficionados correspondiente; fuera de esos rangos (pero dentro del límite permitido por cada botón) no se muestra ninguna etiqueta, aunque el VFO sigue generando señal.
+
+
+GRAN PARTE DE ESTE README FUE HECHO CON IA PUEDE HABER INCONSISTENCIAS
+
+ESTARE CUANDO TENGA TIEMPO SUBIENDO INFO QUE SIRVA PARA HACER ALGUNAS CONEXIONES
+
+73' de LW7DST
+
